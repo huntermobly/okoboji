@@ -1,0 +1,44 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: okoboji-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in your environment or .env}
+      MYSQL_DATABASE: ${DB_NAME:-okoboji_studio}
+      MYSQL_USER: ${DB_USER:-okoboji_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in your environment or .env}
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - okoboji_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: okoboji-web
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: mysql://${DB_USER:-okoboji_app}:${MYSQL_PASSWORD:?Set MYSQL_PASSWORD}@mysql:3306/${DB_NAME:-okoboji_studio}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (openssl rand -hex 32)}
+      VITE_APP_TITLE: "Okoboji Paper Studio"
+      VITE_APP_LOGO: "https://okoboji.in/wp-content/uploads/2025/09/okoboji-R-2.png"
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - okoboji_png_images:/app/dist/public/images
+
+volumes:
+  okoboji_mysql_data:
+  okoboji_png_images:

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="wallLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF6EE" />
+      <stop offset="48%" stop-color="#F5EDE0" />
+      <stop offset="100%" stop-color="#E9DBC6" />
+    </linearGradient>
+    <linearGradient id="paperSheetA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8" />
+      <stop offset="100%" stop-color="#F2E7D6" />
+    </linearGradient>
+    <linearGradient id="paperSheetB" x1="0%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#FBF7EE" />
+      <stop offset="100%" stop-color="#E7D9C3" />
+    </linearGradient>
+    <linearGradient id="sunBeam" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9EC" stop-opacity="0.72" />
+      <stop offset="55%" stop-color="#F6E9D2" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#E6D5BC" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="floorShelf" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EFE4D3" />
+      <stop offset="100%" stop-color="#E4D4BD" />
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="-10" dy="14" stdDeviation="16" flood-color="#8B745B" flood-opacity="0.14" />
+    </filter>
+    <filter id="beamBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+  </defs>
+
+  <!-- Warm paper wall -->
+  <rect width="1536" height="640" fill="url(#wallLight)" />
+
+  <!-- Architectural layered paper sheets behind right-hand machine stage -->
+  <g filter="url(#softShadow)">
+    <polygon points="780,-20 1560,-20 1560,520 690,520" fill="url(#paperSheetB)" />
+    <polygon points="940,-20 1560,-20 1560,475 860,475" fill="url(#paperSheetA)" />
+    <polygon points="1130,-20 1560,-20 1560,440 1060,440" fill="#FFFDF9" opacity="0.82" />
+  </g>
+
+  <!-- Crisp folded paper edge highlights -->
+  <line x1="780" y1="0" x2="690" y2="520" stroke="#D8CABB" stroke-width="1.2" opacity="0.75" />
+  <line x1="940" y1="0" x2="860" y2="475" stroke="#D8CABB" stroke-width="1.2" opacity="0.85" />
+  <line x1="1130" y1="0" x2="1060" y2="440" stroke="#E5D9C9" stroke-width="1" opacity="0.8" />
+
+  <!-- Warm floor / plinth horizon where machine sits grounded -->
+  <rect x="0" y="510" width="1536" height="130" fill="url(#floorShelf)" />
+  <line x1="0" y1="510" x2="1536" y2="510" stroke="#D8CABB" stroke-width="1" />
+
+  <!-- Diagonal morning sunlight bands across the paper studio -->
+  <g filter="url(#beamBlur)">
+    <polygon points="320,-40 610,-40 1050,640 720,640" fill="url(#sunBeam)" />
+    <polygon points="760,-40 990,-40 1440,640 1180,640" fill="url(#sunBeam)" />
+  </g>
+
+  <!-- Subtle architectural window mullion shadow on right -->
+  <polygon points="1030,-20 1072,-20 1490,640 1442,640" fill="#9E866B" opacity="0.06" filter="url(#beamBlur)" />
+</svg>

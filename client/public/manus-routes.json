@@ -1,0 +1,24 @@
+{
+  "routes": [
+    { "path": "/", "title": "Okoboji Paper Studio" },
+    { "path": "/catalog", "title": "Machine Catalog" },
+    { "path": "/category/:slug", "title": "Category Collection" },
+    { "path": "/product/:slug", "title": "Machine Specifications" },
+    { "path": "/guides", "title": "Paper & Print-Finishing Guides" },
+    { "path": "/guides/:slug", "title": "Technical Buying Guide" },
+    { "path": "/about", "title": "About Okoboji Paper Studio" },
+    { "path": "/policies/:slug", "title": "Store Policies" },
+    { "path": "/search", "title": "Unified Catalog Search" },
+    { "path": "/compare", "title": "Compare Machines" },
+    { "path": "/saved", "title": "Saved Machines" },
+    { "path": "/cart", "title": "Shopping Cart" },
+    { "path": "/checkout", "title": "Sandbox Checkout" },
+    { "path": "/quote", "title": "Quote & Sourcing Request" },
+    { "path": "/account", "title": "Account History" },
+    { "path": "/support", "title": "Showroom & Support" },
+    { "path": "/deployment", "title": "VPS & Database Setup" },
+    { "path": "/seo-insights", "title": "SEO & Search Insights" },
+    { "path": "/admin", "title": "Operations Backend Dashboard" },
+    { "path": "/admin/:section", "title": "Operations Backend Section" }
+  ]
+}

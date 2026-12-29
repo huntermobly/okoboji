@@ -1,0 +1,49 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "name": "okoboji-paper-studio",
+  "version": "1.0.0",
+  "color": {
+    "paper": { "value": "#F7F2E8", "use": "Page, header and category backgrounds" },
+    "porcelain": { "value": "#FFFCF6", "use": "Detail panels, dialogs and form fields" },
+    "ink": { "value": "#211E1B", "use": "Text, icons and primary buttons" },
+    "umber": { "value": "#62584E", "use": "Secondary text and short captions" },
+    "terracotta": { "value": "#A34F2A", "use": "Selected states, small rules and focus accents" },
+    "linen": { "value": "#D8CABB", "use": "Decorative dividers between categories" }
+  },
+  "typography": {
+    "display": {
+      "web": "'Bodoni Moda', Georgia, serif",
+      "ios": "BodoniModa-Regular",
+      "android": "bodoni_moda_regular"
+    },
+    "body": {
+      "web": "'Manrope', system-ui, sans-serif",
+      "ios": "Manrope-Regular",
+      "android": "manrope_regular"
+    },
+    "sizes": {
+      "heroDesktop": "88px - 108px",
+      "heroMobile": "44px - 54px",
+      "categoryTitle": "30px - 36px",
+      "body": "16px - 18px",
+      "inputMin": "16px"
+    }
+  },
+  "spacing": {
+    "rhythm": "8px",
+    "desktopGutter": "48px - 64px",
+    "phoneGutter": "16px - 20px",
+    "maxContainer": "1536px",
+    "touchTargetMin": "44px"
+  },
+  "radius": {
+    "control": "2px",
+    "searchByPhotoPill": "9999px"
+  },
+  "motion": {
+    "fadeFast": "160ms",
+    "fadeStandard": "240ms",
+    "heroStatic": true,
+    "reducedMotion": "disable-transitions"
+  }
+}
