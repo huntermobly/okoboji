@@ -17,7 +17,7 @@ if [[ -z "$DB_PASS" ]]; then
   exit 1
 fi
 
-echo "==> [1/7] Installing system packages (MySQL 8, Nginx, Certbot, UFW, Node.js 22, pnpm, PM2)..."
+echo "==> [1/7] Installing system packages (MySQL 8, Nginx, Certbot, UFW, Node.js 22, PM2)..."
 sudo apt update && sudo apt upgrade -y
 sudo apt install -y curl git build-essential python3 python3-pil mysql-server nginx certbot python3-certbot-nginx ufw openssl
 
@@ -26,7 +26,7 @@ if ! command -v node >/dev/null 2>&1 || [[ "$(node -v | cut -d. -f1 | tr -d v)" 
   sudo apt install -y nodejs
 fi
 
-sudo npm install -g pnpm@10.18.0 pm2
+sudo npm install -g pm2
 
 echo "==> [2/7] Configuring UFW Firewall..."
 sudo ufw allow OpenSSH
@@ -66,11 +66,11 @@ else
 fi
 
 echo "==> [5/7] Installing dependencies, migrating MySQL schema, syncing PNG images & importing CSV..."
-pnpm install --frozen-lockfile
-pnpm db:push
-pnpm sync:png
-pnpm import:csv
-pnpm build
+npm ci
+npm run db:push
+npm run sync:png
+npm run import:csv
+npm run build
 
 echo "==> [6/7] Starting production server with PM2..."
 pm2 delete okoboji-paper-studio >/dev/null 2>&1 || true

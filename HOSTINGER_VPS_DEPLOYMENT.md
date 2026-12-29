@@ -30,7 +30,7 @@ Or follow the exact manual commands below.
 
 ## 3. Manual Step-by-Step Commands
 
-### Step A — Install Node.js 22, pnpm, PM2, MySQL 8, Nginx & Certbot
+### Step A — Install Node.js 22, PM2, MySQL 8, Nginx & Certbot
 
 ```bash
 sudo apt update && sudo apt upgrade -y
@@ -40,8 +40,8 @@ sudo apt install -y curl git build-essential python3 python3-pil mysql-server ng
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt install -y nodejs
 
-# pnpm (pinned version) + PM2 process manager
-sudo npm install -g pnpm@10.18.0 pm2
+# PM2 process manager
+sudo npm install -g pm2
 
 # Firewall: allow SSH + HTTP/HTTPS only
 sudo ufw allow OpenSSH
@@ -106,21 +106,21 @@ VITE_APP_LOGO="https://okoboji.in/wp-content/uploads/2025/09/okoboji-R-2.png"
 ```bash
 cd /var/www/okoboji
 
-# 1. Install dependencies from pnpm-lock.yaml
-pnpm install --frozen-lockfile
+# 1. Install dependencies from package-lock.json
+npm ci
 
 # 2. Apply Drizzle MySQL migrations (creates products, users, saved_items, cart_items, orders, order_items, quote_draft_items, quote_requests, user_sync_state)
-pnpm db:push
+npm run db:push
 
 # 3. Download all 452 product images from wordpress_data.csv and convert any non-PNG files to local PNGs
 #    Outputs to client/public/images/products/*.png and writes data/png-image-manifest.json
-pnpm sync:png
+npm run sync:png
 
 # 4. Idempotently import all 224 Okoboji machines into MySQL using local PNG paths when present
-pnpm import:csv
+npm run import:csv
 
 # 5. Build optimized client bundle + Node production server
-pnpm build
+npm run build
 ```
 
 Verify database row count:
@@ -169,13 +169,13 @@ Whenever you export an updated `wordpress_data.csv` from WooCommerce:
 ```bash
 cp /path/to/new/wordpress_data.csv /var/www/okoboji/data/wordpress_data.csv
 cd /var/www/okoboji
-pnpm sync:png
-pnpm import:csv
-pnpm build
+npm run sync:png
+npm run import:csv
+npm run build
 pm2 reload okoboji-paper-studio
 ```
 
-The importer upserts by `wpId`, preserving existing orders, quotes, saved items, and cart references. Running `pnpm build` copies newly synced PNGs into `dist/public/images/products/` for both Express and Nginx.
+The importer upserts by `wpId`, preserving existing orders, quotes, saved items, and cart references. Running `npm run build` copies newly synced PNGs into `dist/public/images/products/` for both Express and Nginx.
 
 ---
 
@@ -190,8 +190,8 @@ export MYSQL_PASSWORD="StrongAppPassword!"
 export JWT_SECRET="$(openssl rand -hex 32)"
 
 docker compose up -d --build
-docker compose exec web pnpm db:push
-docker compose exec web pnpm import:csv
+docker compose exec web npm run db:push
+docker compose exec web npm run import:csv
 ```
 
 ---
@@ -212,7 +212,7 @@ sudo mkdir -p /var/backups/okoboji && sudo chown "$USER:$USER" /var/backups/okob
    cd /var/www/okoboji
    git log --oneline -n 10
    git checkout <PREVIOUS_KNOWN_GOOD_COMMIT_SHA>
-   pnpm install --frozen-lockfile && pnpm build
+   npm ci && npm run build
    pm2 reload okoboji-paper-studio
    ```
 2. **Database restore (if needed)**:

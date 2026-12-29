@@ -6,9 +6,9 @@
  *
  * Requires Python 3 + Pillow on Ubuntu VPS:
  *   sudo apt install -y python3 python3-pil
- *   pnpm sync:png
+ *   npm run sync:png
  *
- * After running this script, re-run `pnpm import:csv` and `pnpm build` so both
+ * After running this script, re-run `npm run import:csv` and `npm run build` so both
  * the database and production static bundle serve every machine image as local PNG.
  */
 import { execFileSync } from "node:child_process";

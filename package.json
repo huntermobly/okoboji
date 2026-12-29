@@ -15,7 +15,8 @@
     "import:csv": "tsx scripts/import-wordpress-csv.ts",
     "sync:png": "node scripts/sync-png-images.mjs",
     "dev:static": "vite --host 0.0.0.0 --port ${PORT:-3000} --strictPort",
-    "build:static": "vite build"
+    "build:static": "vite build",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1164.0",
@@ -68,6 +69,7 @@
     "mysql2": "^3.24.6",
     "nanoid": "^5.1.16",
     "next-themes": "^0.4.6",
+    "patch-package": "^8.0.0",
     "react": "^19.2.1",
     "react-day-picker": "^9.11.1",
     "react-dom": "^19.2.1",
@@ -80,7 +82,7 @@
     "tailwind-merge": "^3.3.1",
     "tailwindcss-animate": "^1.0.7",
     "vaul": "^1.1.2",
-    "wouter": "^3.3.5",
+    "wouter": "3.7.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -97,7 +99,6 @@
     "autoprefixer": "^10.4.20",
     "drizzle-kit": "^0.31.11",
     "esbuild": "^0.25.0",
-    "pnpm": "10.18.0",
     "postcss": "^8.4.47",
     "prettier": "^3.6.2",
     "tailwindcss": "^4.1.14",
@@ -107,5 +108,9 @@
     "vite": "^7.3.7",
     "vitest": "^2.1.4"
   },
-  "packageManager": "pnpm@10.18.0"
+  "overrides": {
+    "@builder.io/vite-plugin-jsx-loc": {
+      "vite": "$vite"
+    }
+  }
 }

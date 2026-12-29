@@ -2,10 +2,10 @@
 
 React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
 
-- `pnpm dev`: development server; honors `PORT` (default 3000).
-- `pnpm build` / `pnpm start`: build and serve `dist/index.js` and `dist/public/`.
-- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes.
-- `pnpm check` / `pnpm test`: types and application tests.
+- `npm run dev`: development server; honors `PORT` (default 3000).
+- `npm run build` / `npm start`: build and serve `dist/index.js` and `dist/public/`.
+- `npm run db:migrate`: apply checked-in migrations. `npm run db:push`: generate and apply new schema changes.
+- `npm run check` / `npm test`: types and application tests.
 
 Start with the Webdev skill's default-template guide. Platform login, storage, payments and service contracts live in its shared references; read the relevant capability before extending its helper.
 

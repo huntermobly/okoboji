@@ -10,8 +10,8 @@
 ## 2. Database Schema, CSV Import Pipeline & PNG Imagery Setup
 - [x] Extend `drizzle/schema.ts` with production tables: `products`, `savedItems`, `cartItems`, `orders`, `orderItems`, `quoteDraftItems`, `quoteRequests`, and `userSyncState` (supporting transactional CAS revision/ETag conflict handling and owner-scoped idempotency keys).
 - [x] Build idempotent CSV importer (`scripts/import-wordpress-csv.ts`) and hardened PNG image synchronizer (`scripts/sync-png-images.mjs`) that parse all 224 rows from `data/wordpress_data.csv`, normalize HTML entities, extract structured specifications (working width, max thickness, drive type, power, voltage, weight, dimensions, speed, sheet size), map primary Paper Studio processes (`Cutting`, `Binding`, `Creasing`, `Laminating`, plus additional shop categories), convert HTTP image URLs to HTTPS/local PNG paths, preserve WhatsApp/showroom/video/FAQ metadata, and never fabricate contact details, ratings, warranties, or delivery dates.
-- [x] Convert and store verified transparent PNGs for the hero and featured category machines in `client/public/images/featured/` plus local sunlit Paper Studio hero backdrop (`client/public/images/studio-hero-backdrop.svg`), and provide the Hostinger VPS PNG sync script (`pnpm sync:png`) with manifest generation (`data/png-image-manifest.json`).
-- [x] Run `pnpm db:push` and import all 224 products into the MySQL database.
+- [x] Convert and store verified transparent PNGs for the hero and featured category machines in `client/public/images/featured/` plus local sunlit Paper Studio hero backdrop (`client/public/images/studio-hero-backdrop.svg`), and provide the Hostinger VPS PNG sync script (`npm run sync:png`) with manifest generation (`data/png-image-manifest.json`).
+- [x] Run `npm run db:push` and import all 224 products into the MySQL database.
 
 ## 3. Paper Studio Editorial Homepage
 - [x] Compose the 1536×1024 opening viewport so the entire header, warm sunlit ivory hero (540–570px tall), and all four category titles with a substantial portion of their machines fit cleanly in the first screen.
@@ -47,5 +47,5 @@
 
 ## 9. Verification, Automated Tests & Checkpoint Delivery
 - [x] Write and run Vitest tests covering catalog search/filtering, synonym matching, cross-device saved/cart/quote synchronization, account isolation, owner-scoped idempotency protection, ETag/revision conflict handling, sandbox checkout & quote submission, and photo-matching classification states.
-- [x] Run `pnpm check`, `pnpm test`, and `pnpm build`, start the managed dev server via `webdev.config PUT runtime/dev-commands`, verify HTTP 200 endpoints and `/manus-routes.json`, inspect via a read-only validation subagent, and fix all confirmed findings.
+- [x] Run `npm run check`, `npm test`, and `npm run build`, start the managed dev server via `webdev.config PUT runtime/dev-commands`, verify HTTP 200 endpoints and `/manus-routes.json`, inspect via a read-only validation subagent, and fix all confirmed findings.
 - [x] Push verified checkpoint commit to `origin/main`.

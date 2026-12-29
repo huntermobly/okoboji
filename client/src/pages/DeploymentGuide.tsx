@@ -13,15 +13,15 @@ const COMMAND_BLOCKS: CommandBlock[] = [
   {
     id: "server-deps",
     title: "1. Prepare Hostinger Ubuntu 22.04 / 24.04 VPS",
-    subtitle: "Install Node.js 22 LTS, pnpm, MySQL 8, Python Pillow (for PNG sync), Nginx, Certbot, and PM2.",
+    subtitle: "Install Node.js 22 LTS, MySQL 8, Python Pillow (for PNG sync), Nginx, Certbot, and PM2.",
     icon: Server,
     code: `sudo apt update && sudo apt upgrade -y
 sudo apt install -y curl git build-essential python3 python3-pil mysql-server nginx certbot python3-certbot-nginx ufw openssl
 
-# Install Node.js 22 LTS & pnpm + PM2
+# Install Node.js 22 LTS + PM2
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt install -y nodejs
-sudo npm install -g pnpm pm2
+sudo npm install -g pm2
 
 # Enable firewall (SSH + HTTP + HTTPS)
 sudo ufw allow OpenSSH
@@ -60,17 +60,17 @@ cp .env.example .env
 # Edit .env and set DATABASE_URL="mysql://okoboji_app:CHANGE_THIS_STRONG_PASSWORD@127.0.0.1:3306/okoboji_studio"
 # and JWT_SECRET="$(openssl rand -hex 32)"
 
-pnpm install --frozen-lockfile
-pnpm db:push
+npm ci
+npm run db:push
 
 # Download & verify all 452 product images as transparent PNGs in client/public/images/products/
-pnpm sync:png
+npm run sync:png
 
 # Import all 224 machines from data/wordpress_data.csv using the local PNG paths
-pnpm import:csv
+npm run import:csv
 
 # Build production client & server bundle
-pnpm build`,
+npm run build`,
   },
   {
     id: "pm2-run",
